@@ -21,6 +21,7 @@
     if (p === '/blog') return 'blog_index';
     if (p.indexOf('/blog/') === 0) return 'blog_post';
     if (p === '/tools') return 'tools';
+    if (p === '/free-seo-audit') return 'seo_audit';
     if (p.indexOf('/locations/') === 0) return 'location';
     if (p === '/team') return 'team';
     if (p === '/contact') return 'contact';

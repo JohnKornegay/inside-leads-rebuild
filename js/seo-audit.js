@@ -1,11 +1,13 @@
 /* ============================================
-   INSIDE LEADS — seo-audit.js
-   SEO Audit Tool interactive logic
+   INSIDE LEADS: seo-audit.js
+   Free SEO Audit page (/free-seo-audit)
+   Calls the Vercel function at /api/seo-audit
    ============================================ */
 
 (function () {
 
-  const EDGE_FN_URL = `${SUPABASE_URL}/functions/v1/seo-audit`;
+  const AUDIT_URL = '/api/seo-audit';
+  const track = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); };
 
   const form           = document.getElementById('audit-form');
   const urlInput       = document.getElementById('audit-url');
@@ -155,11 +157,12 @@
       });
     });
 
-    // CTA contact link — pre-fill URL
+    // CTA contact link - pre-fill URL
     const ctaContact = document.getElementById('audit-cta-contact');
     if (ctaContact) {
-      ctaContact.href = `contact.html?url=${encodeURIComponent(data.url)}&service=seo`;
+      ctaContact.href = `/contact?service=seo&intent=audit&url=${encodeURIComponent(data.url)}`;
     }
+    track('tool_complete', { tool_name: 'seo_audit', tool_action: 'audit', audit_score: data.overall_score });
 
     // "Run another" button
     const runAnother = document.getElementById('audit-run-another');
@@ -241,18 +244,15 @@
 
     errorEl.style.display = 'none';
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Analyzing… <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    submitBtn.innerHTML = 'Analyzing... <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
     showLoading(raw.replace(/^https?:\/\//, '').split('/')[0]);
 
     try {
-      const res = await fetch(EDGE_FN_URL, {
+      track('tool_use', { tool_name: 'seo_audit' });
+      const res = await fetch(AUDIT_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Apikey': SUPABASE_ANON_KEY,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: raw }),
       });
 
@@ -264,10 +264,13 @@
         submitBtn.disabled = false;
         submitBtn.innerHTML = 'Analyze Website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
         showError(json.error || 'Something went wrong. Please try again.');
+        track('form_error', { form_id: 'seo_audit', error_type: 'audit_failed' });
         return;
       }
 
       renderResults(json.data);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Analyze Website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
     } catch (err) {
       console.error('Audit error:', err);
       hideLoading();
@@ -275,12 +278,15 @@
       submitBtn.disabled = false;
       submitBtn.innerHTML = 'Analyze Website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
       showError('Unable to connect to the audit service. Please try again in a moment.');
+      track('form_error', { form_id: 'seo_audit', error_type: 'network' });
     }
   });
 
-  // Allow pressing Enter in input
-  urlInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') form.dispatchEvent(new Event('submit'));
-  });
+  // Pre-fill (and run) from ?url= so audits can be linked or shared
+  const preUrl = new URLSearchParams(window.location.search).get('url');
+  if (preUrl) {
+    urlInput.value = preUrl;
+    form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+  }
 
 })();
