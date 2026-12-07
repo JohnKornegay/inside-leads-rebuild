@@ -105,7 +105,7 @@
 </nav>
 <div class="nav-mobile" id="mobile-nav">
   <a href="/services">Services</a>
-  <a href="/tools">Free SEO Audit</a>
+  <a href="/contact?service=seo&amp;intent=audit">Free SEO Audit</a>
   <a href="/blog">Insights</a>
   <a href="/team">Team</a>
   <a href="/contact">Contact</a>
@@ -116,8 +116,8 @@
 <div class="page-hero">
   <div class="container">
     <span class="section-label">Get In Touch</span>
-    <h1 class="section-title">LET'S WORK<br><em>TOGETHER</em></h1>
-    <p class="section-sub">
+    <h1 class="section-title" id="contact-title">LET'S WORK<br><em>TOGETHER</em></h1>
+    <p class="section-sub" id="contact-sub">
       Ready to elevate your online presence? Tell us about your project and we'll schedule a free consultation to explore the best strategy for your business.
     </p>
   </div>
@@ -272,8 +272,8 @@
             <!-- Step 3: Project Description -->
             <div class="form-panel">
               <div class="float-field">
-                <textarea class="form-textarea" id="description" name="description" placeholder=" " required style="min-height:140px;"></textarea>
-                <label class="form-label" for="description">Project Description *</label>
+                <textarea class="form-textarea" id="description" name="description" placeholder=" " style="min-height:140px;"></textarea>
+                <label class="form-label" for="description">Project Description (optional)</label>
               </div>
               <div class="float-field">
                 <textarea class="form-textarea" id="notes" name="notes" placeholder=" "></textarea>
@@ -361,5 +361,6 @@
 </script>
 <script src="/js/main.js" defer></script>
 <script src="/js/contact.js" defer></script>
+<script src="/js/tracking.js" defer></script>
 </body>
 </html>

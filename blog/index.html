@@ -383,10 +383,13 @@
     <span class="section-label" style="justify-content:center;display:flex;">Stay Informed</span>
     <h2 class="section-title" style="margin-bottom:1rem;">SUBSCRIBE FOR<br><em>FRESH INSIGHTS</em></h2>
     <p style="color:var(--muted);margin-bottom:2.5rem;line-height:1.7;">Get expert digital marketing and AI strategy tips delivered straight to your inbox. No spam, unsubscribe anytime.</p>
-    <div style="display:flex;gap:.75rem;max-width:440px;margin:0 auto;">
-      <input type="email" placeholder="you@company.com" style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:var(--font-sans);font-size:.92rem;padding:.85rem 1rem;" />
-      <a href="/contact" class="btn btn-primary" style="white-space:nowrap;">Subscribe</a>
-    </div>
+    <form class="newsletter-form" data-location="blog_index" novalidate style="display:flex;gap:.75rem;max-width:440px;margin:0 auto;position:relative;">
+      <label for="newsletter-email-index" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+      <input id="newsletter-email-index" type="email" name="email" required autocomplete="email" placeholder="you@company.com" style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:var(--font-sans);font-size:.92rem;padding:.85rem 1rem;" />
+      <input type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+      <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Subscribe</button>
+    </form>
+    <div class="form-message newsletter-message" role="status" style="max-width:440px;margin:1rem auto 0;"></div>
   </div>
 </section>
 
@@ -446,5 +449,7 @@
 </footer>
 
 <script src="/js/main.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script src="/js/newsletter.js" defer></script>
 </body>
 </html>
