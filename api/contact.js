@@ -12,9 +12,9 @@
      CONTACT_TO      optional. Inbox for notifications. Default john@getinsideleads.com
                      (before a domain is verified in Resend, this must be the
                      email address the Resend account was created with).
-     CONTACT_FROM    optional. Default "Inside Leads Website <onboarding@resend.dev>".
-                     After verifying getinsideleads.com in Resend, use e.g.
-                     "Inside Leads Website <leads@getinsideleads.com>".
+     CONTACT_FROM    optional. Default "Inside Leads Website <leads@getinsideleads.com>"
+                     (getinsideleads.com is verified in Resend; DNS on Squarespace).
+
    ============================================ */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -77,7 +77,7 @@ async function sendEmail({ subject, text, html, replyTo }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM || 'Inside Leads Website <onboarding@resend.dev>',
+      from: process.env.CONTACT_FROM || 'Inside Leads Website <leads@getinsideleads.com>',
       to: [process.env.CONTACT_TO || 'john@getinsideleads.com'],
       reply_to: replyTo,
       subject,
