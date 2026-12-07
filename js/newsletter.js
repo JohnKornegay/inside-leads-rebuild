@@ -2,32 +2,23 @@
    INSIDE LEADS: newsletter.js
    Blog email signup (form.newsletter-form)
 
-   INTERIM: signups are saved through the existing contact-submission
-   edge function (contact_submissions table, source = 'blog_newsletter')
-   until a newsletter platform is chosen. To switch platforms later,
-   change only the subscribe() function below.
+   INTERIM: each signup is emailed to John through /api/contact
+   (subject "New newsletter signup") until a newsletter platform is
+   chosen. To switch platforms later, change only subscribe() below.
    ============================================ */
 
 (function () {
-  var SUPABASE_URL = 'https://bptitvefvfdgnpwgrymb.supabase.co';
-  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJwdGl0dmVmdmZkZ25wd2dyeW1iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MTUwOTgsImV4cCI6MjA5NjE5MTA5OH0.aEw9K9zTIqlVqvGyvJAWfnzsUFdk2uUb1mKgOBftKis';
-  var FN_URL = SUPABASE_URL + '/functions/v1/contact-submission';
+  var FN_URL = '/api/contact';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function subscribe(email) {
     return fetch(FN_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-        'Apikey': SUPABASE_ANON_KEY
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        service: 'Newsletter',
-        name: 'Newsletter subscriber',
+        type: 'newsletter',
         email: email,
-        description: 'Blog newsletter signup',
-        notes: 'Signed up on ' + location.pathname,
+        page: location.pathname,
         source: 'blog_newsletter'
       })
     }).then(function (res) {

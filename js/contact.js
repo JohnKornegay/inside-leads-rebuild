@@ -1,13 +1,13 @@
 /* ============================================
    INSIDE LEADS — contact.js
-   Contact form → contact-submission edge function
+   Contact form -> /api/contact (Vercel function, emails the lead via Resend)
    + URL param pre-fill (?service=, ?url=, ?intent=audit)
    + redirect to /thank-you on success
    ============================================ */
 
 (function () {
 
-  const CONTACT_FN_URL = `${SUPABASE_URL}/functions/v1/contact-submission`;
+  const CONTACT_FN_URL = '/api/contact';
 
   /* ---- Pre-fill from URL params (?url=...&service=seo) ---- */
   const params = new URLSearchParams(window.location.search);
@@ -75,20 +75,17 @@
       email:       (document.getElementById('email')?.value       || '').trim(),
       phone:       (document.getElementById('phone')?.value       || '').trim(),
       website:     (document.getElementById('website')?.value     || '').trim(),
-      // Optional in the form; the backend still requires a value.
-      description: (document.getElementById('description')?.value || '').trim() || '(No description provided)',
+      description: (document.getElementById('description')?.value || '').trim(),
       notes:       (document.getElementById('notes')?.value       || '').trim(),
       source:      (params.get('intent') || '').toLowerCase() === 'audit' ? 'free_seo_audit' : 'contact_page',
+      type:        'lead',
+      company_site: (form.querySelector('[name="company_site"]')?.value || ''),
     };
 
     try {
       const res = await fetch(CONTACT_FN_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Apikey': SUPABASE_ANON_KEY,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
