@@ -124,12 +124,12 @@
     },
     {
       "source": "/seo-audit",
-      "destination": "https://www.getinsideleads.com/tools",
+      "destination": "https://www.getinsideleads.com/free-seo-audit",
       "permanent": true
     },
     {
       "source": "/seo-audit.html",
-      "destination": "https://www.getinsideleads.com/tools",
+      "destination": "https://www.getinsideleads.com/free-seo-audit",
       "permanent": true
     },
     {

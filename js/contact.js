@@ -1,12 +1,13 @@
 /* ============================================
    INSIDE LEADS — contact.js
-   Contact form → contact-submission edge function
-   + URL param pre-fill from SEO audit CTA
+   Contact form -> /api/contact (Vercel function, emails the lead via Resend)
+   + URL param pre-fill (?service=, ?url=, ?intent=audit)
+   + redirect to /thank-you on success
    ============================================ */
 
 (function () {
 
-  const CONTACT_FN_URL = `${SUPABASE_URL}/functions/v1/contact-submission`;
+  const CONTACT_FN_URL = '/api/contact';
 
   /* ---- Pre-fill from URL params (?url=...&service=seo) ---- */
   const params = new URLSearchParams(window.location.search);
@@ -23,6 +24,9 @@
         social: 'Social Media',
         local:  'Local SEO',
         ai:     'AI Consulting',
+        analytics: 'Google Analytics',
+        ga4:    'Google Analytics',
+        multiple: 'Multiple',
       };
       const val = map[preService.toLowerCase()] || preService;
       for (let i = 0; i < serviceEl.options.length; i++) {
@@ -32,6 +36,15 @@
         }
       }
     }
+  }
+
+  /* ---- Free SEO Audit intent (?intent=audit) ---- */
+  if ((params.get('intent') || '').toLowerCase() === 'audit') {
+    const title = document.getElementById('contact-title');
+    const sub = document.getElementById('contact-sub');
+    if (title) title.innerHTML = 'GET YOUR FREE<br><em>SEO AUDIT</em>';
+    if (sub) sub.textContent = 'Tell us about your business and your website. John will review your site and walk you through what is holding it back in search, on a free consult call.';
+    document.title = 'Free SEO Audit | Inside Leads';
   }
 
   if (preUrl) {
@@ -64,17 +77,15 @@
       website:     (document.getElementById('website')?.value     || '').trim(),
       description: (document.getElementById('description')?.value || '').trim(),
       notes:       (document.getElementById('notes')?.value       || '').trim(),
-      source:      'contact_page',
+      source:      (params.get('intent') || '').toLowerCase() === 'audit' ? 'free_seo_audit' : 'contact_page',
+      type:        'lead',
+      company_site: (form.querySelector('[name="company_site"]')?.value || ''),
     };
 
     try {
       const res = await fetch(CONTACT_FN_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Apikey': SUPABASE_ANON_KEY,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
@@ -84,23 +95,22 @@
         throw new Error(json.error || 'Submission failed');
       }
 
-      if (msg) {
-        msg.className = 'form-message success';
-        msg.textContent = 'Thank you! Our team will reach out shortly to schedule your consult.';
-      }
-      form.reset();
-
-      // Reset to step 1
-      const formPanels = document.querySelectorAll('.form-panel');
-      const stepIndicators = document.querySelectorAll('.form-step-indicator');
-      formPanels.forEach((p, i) => p.classList.toggle('active', i === 0));
-      stepIndicators.forEach((s, i) => {
-        s.classList.toggle('active', i === 0);
-        s.classList.remove('done');
-      });
+      // Hand off to the thank-you page, which records the lead in GA4.
+      // Only non-personal fields are stored, and only for this browser tab.
+      try {
+        sessionStorage.setItem('il_lead', JSON.stringify({
+          service: payload.service || '(not set)',
+          budget: payload.budget || '(not set)',
+          has_website: !!payload.website,
+          source: payload.source,
+        }));
+      } catch (e) {}
+      window.location.href = '/thank-you';
+      return;
 
     } catch (err) {
       console.error('Contact form error:', err);
+      if (window.ilTrackLead) window.ilTrackLead(false);
       if (msg) {
         msg.className = 'form-message error';
         msg.textContent = 'Sorry, something went wrong. Please try again or email us at john@getinsideleads.com.';

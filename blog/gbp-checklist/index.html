@@ -388,8 +388,13 @@
           <span class="section-label" style="font-size:.58rem;">Stay Sharp</span>
           <h4>Get Insights Weekly</h4>
           <p>Digital marketing and AI strategy tips — straight to your inbox. No spam.</p>
-          <input type="email" placeholder="you@company.com" class="form-input" style="margin-bottom:.75rem;padding:.7rem 1rem;" />
-          <a href="/contact" class="btn btn-primary" style="width:100%;justify-content:center;font-size:.7rem;">Subscribe</a>
+          <form class="newsletter-form" data-location="blog_sidebar" novalidate style="position:relative;">
+            <label for="newsletter-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="form-input" style="margin-bottom:.75rem;padding:.7rem 1rem;" />
+            <input type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:.7rem;">Subscribe</button>
+          </form>
+          <div class="form-message newsletter-message" role="status"></div>
         </div>
 
       </aside>
@@ -508,5 +513,7 @@
 </footer>
 
 <script src="/js/main.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script src="/js/newsletter.js" defer></script>
 </body>
 </html>

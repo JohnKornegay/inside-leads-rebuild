@@ -97,7 +97,9 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 for (const loc of locs) if (!resolvePath(loc.slice(SITE.length) || '/')) fail('sitemap.xml', `URL has no page: ${loc}`);
 if (/<priority>|<changefreq>/.test(sitemap)) fail('sitemap.xml', 'contains priority/changefreq (ignored by Google)');
 for (const file of files) {
-  const canon = readFileSync(file, 'utf8').match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const page = readFileSync(file, 'utf8');
+  if (/<meta name="robots" content="[^"]*noindex/.test(page)) continue; // build-sitemap skips noindex pages too
+  const canon = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (canon && !locs.includes(canon)) fail('sitemap.xml', `missing ${canon}`);
 }
 
