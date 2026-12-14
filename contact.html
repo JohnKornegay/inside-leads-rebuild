@@ -178,123 +178,16 @@
         </div>
       </div>
 
-      <!-- Multi-step form -->
+      <!-- Consult request form (HoneyBook). Every submission becomes a lead in HoneyBook. -->
       <div class="reveal-right">
-        <div class="contact-form">
-          <!-- Step indicators -->
-          <div class="form-steps">
-            <div class="form-step-indicator active">
-              <div class="step-dot">1</div>
-              <span class="step-label">Service</span>
-            </div>
-            <div class="form-step-indicator">
-              <div class="step-dot">2</div>
-              <span class="step-label">Details</span>
-            </div>
-            <div class="form-step-indicator">
-              <div class="step-dot">3</div>
-              <span class="step-label">Submit</span>
-            </div>
-          </div>
-
-          <form id="contact-form" novalidate>
-
-            <!-- Step 1: Service Selection -->
-            <div class="form-panel active">
-              <div class="form-group">
-                <label class="form-label" for="service">Which service are you interested in?</label>
-                <select class="form-select" id="service" name="service" required>
-                  <option value="">Select a service…</option>
-                  <option value="AI Consulting">AI Consulting (NEW)</option>
-                  <option value="SEO">SEO Strategy</option>
-                  <option value="PPC">PPC Advertising</option>
-                  <option value="Web Development">Web Development</option>
-                  <option value="Local SEO">Local SEO</option>
-                  <option value="Google Analytics">Google Analytics (GA4)</option>
-                  <option value="Social Media">Social Media Management</option>
-                  <option value="Multiple">Multiple Services</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="budget">Approximate Monthly Budget</label>
-                <select class="form-select" id="budget" name="budget">
-                  <option value="">Select a range…</option>
-                  <option value="under-1k">Under $1,000/mo</option>
-                  <option value="1k-3k">$1,000 – $3,000/mo</option>
-                  <option value="3k-7k">$3,000 – $7,000/mo</option>
-                  <option value="7k-plus">$7,000+/mo</option>
-                  <option value="project">One-time Project</option>
-                </select>
-              </div>
-              <div class="form-nav">
-                <button type="button" class="btn btn-primary btn-step" data-next-step>
-                  Continue
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Contact Details -->
-            <div class="form-panel">
-              <div class="form-row">
-                <div class="float-field">
-                  <input class="form-input" type="text" id="name" name="name" placeholder=" " required />
-                  <label class="form-label" for="name">Name *</label>
-                </div>
-                <div class="float-field">
-                  <input class="form-input" type="text" id="company" name="company" placeholder=" " />
-                  <label class="form-label" for="company">Company</label>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="float-field">
-                  <input class="form-input" type="email" id="email" name="email" placeholder=" " required />
-                  <label class="form-label" for="email">Email *</label>
-                </div>
-                <div class="float-field">
-                  <input class="form-input" type="tel" id="phone" name="phone" placeholder=" " />
-                  <label class="form-label" for="phone">Phone</label>
-                </div>
-              </div>
-              <div class="float-field">
-                <input class="form-input" type="url" id="website" name="website" placeholder=" " />
-                <label class="form-label" for="website">Current Website URL</label>
-              </div>
-              <div class="form-nav">
-                <button type="button" class="btn btn-ghost btn-step" data-prev-step>Back</button>
-                <button type="button" class="btn btn-primary btn-step" data-next-step>
-                  Continue
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 3: Project Description -->
-            <div class="form-panel">
-              <div class="float-field">
-                <textarea class="form-textarea" id="description" name="description" placeholder=" " style="min-height:140px;"></textarea>
-                <label class="form-label" for="description">Project Description (optional)</label>
-              </div>
-              <div class="float-field">
-                <textarea class="form-textarea" id="notes" name="notes" placeholder=" "></textarea>
-                <label class="form-label" for="notes">Additional Notes</label>
-              </div>
-              <div class="form-nav" style="display:block;">
-                <div style="display:flex;gap:1rem;margin-bottom:1rem;">
-                  <button type="button" class="btn btn-ghost btn-step" data-prev-step>Back</button>
-                </div>
-                <div class="form-submit">
-                  <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                    BOOK CONSULT
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <input type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
-            <div class="form-message"></div>
-          </form>
+        <div class="contact-form hb-form-wrap">
+          <iframe
+            src="https://insideleads.hbportal.co/public/free-consult"
+            title="Book a free consult with Inside Leads"
+            class="hb-form-frame"
+            loading="lazy"
+            allow="payment"></iframe>
+          <p class="hb-form-fallback">Form not loading? <a href="https://insideleads.hbportal.co/public/free-consult" target="_blank" rel="noopener">Open it in a new tab</a> or email <a href="mailto:john@getinsideleads.com">john@getinsideleads.com</a>.</p>
         </div>
       </div>
 
