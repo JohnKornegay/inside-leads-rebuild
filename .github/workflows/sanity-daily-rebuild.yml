@@ -1,0 +1,22 @@
+# Rebuilds the site once a day so Sanity posts scheduled for a future date go live.
+# Needs one repository secret: VERCEL_DEPLOY_HOOK_URL (Vercel > Project > Settings > Git > Deploy Hooks).
+# Without it, this job does nothing.
+name: Daily rebuild for scheduled Sanity posts
+
+on:
+  schedule:
+    - cron: '5 10 * * *' # 10:05 UTC = 5:05 am Eastern (6:05 am in summer)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild triggered."
